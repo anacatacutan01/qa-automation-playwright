@@ -8,7 +8,7 @@ export class InventoryPage {
     readonly shoppingCartLink: Locator;
 
     // Specific item buttons
-    readonly backpackddToCartButton: Locator;
+    readonly backpackAddToCartButton: Locator;
     readonly bikeLightAddToCartButton: Locator;
 
     // 2. Constructor: Link to the Browser
@@ -19,14 +19,14 @@ export class InventoryPage {
         this.shoppingCartLink = page.locator('.shopping_cart_link');
 
         // Using clean date-test attributes provided by Sauce Demo
-        this.backpackddToCartButton = page.locator('[data-test="add-to-cart-sauce-labs-backpack"]');
+        this.backpackAddToCartButton = page.locator('[data-test="add-to-cart-sauce-labs-backpack"]');
         this.bikeLightAddToCartButton = page.locator('[data-test="add-to-cart-sauce-labs-bike-light"]');
         
         }
 
         // 3. Methods: User Actions
         async addBackpackToCart() {
-            await this.backpackddToCartButton.click();
+            await this.backpackAddToCartButton.click();
         }
 
         async addBikeLightToCart() {
