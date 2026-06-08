@@ -1,7 +1,0 @@
-import { test, expect } from '@playwright/test';
-test('Open Google Homepage', async ({ page }) => {
-    
-    await page.goto('https://www.google.com');
-    await expect(page).toHaveTitle(/Google/);
-
-});

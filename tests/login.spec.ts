@@ -1,11 +1,17 @@
 import { test, expect } from '@playwright/test';
-test('Login Successfully', async ({page}) => {
+import { LoginPage } from '../pages/LoginPage';
 
-  await page.goto('https://www.saucedemo.com/');
+test('Login Successfully', async ({ page }) => {
+  // 1. Initialize your Page Object class
+  const loginPage = new LoginPage(page);
+
+  // 2. Use your POM methods instead of raw page commands
+  await loginPage.navigate();
   await expect(page).toHaveTitle(/Swag Labs/);
-  await page.locator('[data-test="username"]').click();
-  await page.locator('[data-test="username"]').fill('standard_user');
-  await page.locator('[data-test="password"]').click();
-  await page.locator('[data-test="password"]').fill('secret_sauce');
-  await page.locator('[data-test="login-button"]').click();
+
+  // 3. This one clean line replaces all the individual click and fill commands!
+  await loginPage.login('standard_user', 'secret_sauce');
+
+  // 4. Assert that you actually landed inside the application
+  await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
 });
